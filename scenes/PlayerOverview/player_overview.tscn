@@ -114,3 +114,17 @@ text = "Stealth 50
 "
 label_settings = ExtResource("2_o2ann")
 horizontal_alignment = 3
+
+[node name="Button" type="Button" parent="." unique_id=882557696]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7517361
+anchor_top = 0.4722222
+anchor_right = 0.9305556
+anchor_bottom = 0.5493827
+grow_horizontal = 0
+grow_vertical = 2
+text = "LAUCH GAME"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed_temp"]

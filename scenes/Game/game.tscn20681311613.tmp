@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://k8gnorn3eiym"]
+
+[ext_resource type="Script" uid="uid://dqosl03ad34bt" path="res://scenes/Game/Scripts/var_controller.gd" id="1_0i15y"]
+
+[node name="Game" type="Control" unique_id=1536152315]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=643696035]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.97670263, 0.94553024, 0.3386661, 1)
+
+[node name="VarController" type="Node" parent="." unique_id=676227910]
+script = ExtResource("1_0i15y")

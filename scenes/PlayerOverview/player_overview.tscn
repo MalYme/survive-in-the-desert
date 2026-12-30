@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dc05jufsufltc"]
+
+[ext_resource type="Script" uid="uid://b332hn1872uk1" path="res://scenes/PlayerOverview/Scripts/player_overview.gd" id="1_l3lc2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8rgca"]
+font_size = 40
+font_color = Color(0.1866968, 0.11366574, 1.2032688e-08, 1)
+
+[node name="PlayerOverview" type="Control" unique_id=623658947]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l3lc2")
+
+[node name="BG" type="ColorRect" parent="." unique_id=284744466]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.848078, 0.70220435, 0.7125135, 1)
+
+[node name="Title" type="Label" parent="." unique_id=446041029]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "PLAYER STATS"
+label_settings = SubResource("LabelSettings_8rgca")
+horizontal_alignment = 1

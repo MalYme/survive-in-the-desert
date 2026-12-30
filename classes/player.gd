@@ -3,6 +3,7 @@ class_name Player
 
 var _name : String
 var _age : String
+
 var _height : float
 var _strenght : int 
 var _intelligence : int 
@@ -15,8 +16,12 @@ var _stealth : int
 var _life : int = 100
 var _max_life : int = 100
 
+var _water : int = 100
+
+
 
 signal life_changed(new_value : int) ## Emmited when the life of the player Changed
+signal water_changed(new_value : int) ## Emmited when the water of the player Changed
 signal stats_changed ## Emmited when one of the player stats change
 
 func _set_stat_100() -> int :
@@ -143,4 +148,13 @@ func add_life(amount : int) -> void :
 func reduct_life(amount : int) -> void : 
 	set_life(get_life()-amount)
 
+func set_water(value : int) -> void :
+	_water = value
+	water_changed.emit(value)
+func get_water() -> int :
+	return _water
+func add_water(amount : int) -> void :
+	set_water(max(get_water()+amount,100))
+func reduct_water(amount : int) -> void :
+	set_water(max(get_water()-amount,0))
 	

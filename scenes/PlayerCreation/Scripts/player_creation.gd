@@ -6,12 +6,6 @@ signal player_creation(player_name : String , player_age : String)
 var player_age : String
 
 
-enum Age {
-	KID,
-	TEEN,
-	ADULT,
-	OLD,
-}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

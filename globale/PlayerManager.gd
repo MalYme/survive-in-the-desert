@@ -4,9 +4,11 @@ extends Node
 var player : Player
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
+func _init() -> void:
+	player = Player.new()
+	player.set_name("INIT PLAYER")
+	player.set_age("adutl")
+	player.set_all_stat()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

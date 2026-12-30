@@ -1,6 +1,42 @@
 [gd_scene format=3 uid="uid://k8gnorn3eiym"]
 
 [ext_resource type="Script" uid="uid://dqosl03ad34bt" path="res://scenes/Game/Scripts/var_controller.gd" id="1_0i15y"]
+[ext_resource type="Script" uid="uid://bl54w8i5cwr2l" path="res://scenes/Game/Scripts/life_show.gd" id="2_jm17p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dfdq"]
+bg_color = Color(0.654902, 0.039215688, 0.011764706, 1)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54y65"]
+bg_color = Color(0.23116177, 0.6488616, 0.21589059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.8784314)
+
+[sub_resource type="Theme" id="Theme_jm17p"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_7dfdq")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_54y65")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jm17p"]
+font_size = 25
+font_color = Color(0.34901962, 0.09803922, 0.10980392, 1)
+outline_size = 5
+outline_color = Color(0.34901962, 0.09803922, 0.10980392, 1)
 
 [node name="Game" type="Control" unique_id=1536152315]
 layout_mode = 3
@@ -21,4 +57,54 @@ color = Color(0.97670263, 0.94553024, 0.3386661, 1)
 
 [node name="VarController" type="Node" parent="." unique_id=676227910]
 script = ExtResource("1_0i15y")
-player_life = 100
+player_life = 20
+
+[node name="LifeShow" type="Control" parent="." unique_id=324019455]
+layout_mode = 1
+anchor_left = 0.059027776
+anchor_top = 0.89506173
+anchor_right = 0.3715278
+anchor_bottom = 0.94290125
+script = ExtResource("2_jm17p")
+metadata/_edit_use_anchors_ = true
+
+[node name="LifeBar" type="ProgressBar" parent="LifeShow" unique_id=164569471 groups=["ShowLife"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_jm17p")
+show_percentage = false
+metadata/_edit_lock_ = true
+
+[node name="LifeValue" type="Label" parent="LifeShow" unique_id=552467776 groups=["ShowLife"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "100"
+horizontal_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="LifeLabel" type="Label" parent="LifeShow" unique_id=620194472]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.10555556
+anchor_top = -0.06451613
+anchor_right = -0.011111111
+anchor_bottom = 1.0645162
+grow_vertical = 2
+text = "HP"
+label_settings = SubResource("LabelSettings_jm17p")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true

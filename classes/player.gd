@@ -16,8 +16,8 @@ var _life : int = 100
 var _max_life : int = 100
 
 
-signal life_changed(new_value : int) # Emmited when the life of the player Changed
-signal stats_changed # Emmited when one of the player stats change
+signal life_changed(new_value : int) ## Emmited when the life of the player Changed
+signal stats_changed ## Emmited when one of the player stats change
 
 func _set_stat_100() -> int :
 	return randi_range(0,100)
@@ -90,12 +90,33 @@ func reduct_endurance(amount : int) -> void :
 
 func get_creativity() -> int :
 	return _creativity
+func set_creativity(value : int) -> void:
+	_creativity = value
+	stats_changed.emit()
+func add_creativity(amount : int) -> void :
+	set_creativity(max(get_creativity()+amount,100))
+func reduct_creativity(amount : int) -> void :
+	set_creativity(max(get_creativity()-amount,0))
 
 func get_patience() -> int :
 	return _patience
+func set_patience(value : int) -> void:
+	_patience = value
+	stats_changed.emit()
+func add_patience(amount : int) -> void :
+	set_patience(max(get_patience()+amount,100))
+func reduct_patience(amount : int) -> void :
+	set_patience(max(get_patience()-amount,0))	
 
 func get_stealth() -> int :
 	return _stealth
+func set_stealth(value : int) -> void:
+	_stealth = value
+	stats_changed.emit()
+func add_stealth(amount : int) -> void :
+	set_stealth(max(get_stealth()+amount,100))
+func reduct_stealth(amount : int) -> void :
+	set_stealth(max(get_stealth()-amount,0))	
 
 
 
@@ -114,13 +135,11 @@ func set_life(value : int) -> void :
 	life_changed.emit(value)
 func get_life() -> int :
 	return _life
-
 func add_life(amount : int) -> void : 
 	if get_life() + amount >= get_max_life() :
 		set_life(get_max_life())
 	else:
 		set_life(get_life()+amount)
-
 func reduct_life(amount : int) -> void : 
 	set_life(get_life()-amount)
 

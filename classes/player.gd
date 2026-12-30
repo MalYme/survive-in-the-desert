@@ -54,6 +54,3 @@ func get_patience() -> int :
 	return _patience
 func get_stealth() -> int :
 	return _stealth
-
-
-	

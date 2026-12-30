@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dc05jufsufltc"]
 
 [ext_resource type="Script" uid="uid://b332hn1872uk1" path="res://scenes/PlayerOverview/Scripts/player_overview.gd" id="1_l3lc2"]
+[ext_resource type="LabelSettings" uid="uid://cc8wppbklf8e2" path="res://Temp/PlayerOverviewStatsDisplay.tres" id="2_o2ann"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8rgca"]
 font_size = 40
@@ -33,3 +34,83 @@ grow_horizontal = 2
 text = "PLAYER STATS"
 label_settings = SubResource("LabelSettings_8rgca")
 horizontal_alignment = 1
+
+[node name="StatsContainer" type="VBoxContainer" parent="." unique_id=1438917487]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.078125
+anchor_top = 0.1574074
+anchor_right = 0.5920139
+anchor_bottom = 0.72993827
+metadata/_edit_use_anchors_ = true
+
+[node name="Name" type="Label" parent="StatsContainer" unique_id=1542010332]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Name: MalYme"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Age" type="Label" parent="StatsContainer" unique_id=1105315595]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Age: Teen"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Height" type="Label" parent="StatsContainer" unique_id=1482928185]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Height: 1.76m"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Strenght" type="Label" parent="StatsContainer" unique_id=569844658]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Strenght: 48"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Intelligence" type="Label" parent="StatsContainer" unique_id=281960113]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Entelligence: 89"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Agility" type="Label" parent="StatsContainer" unique_id=547875679]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Agility: 75"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Endurance" type="Label" parent="StatsContainer" unique_id=858311838]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Endurance: 66"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Creativity" type="Label" parent="StatsContainer" unique_id=187748583]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Creativity: 100"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Patience" type="Label" parent="StatsContainer" unique_id=313968483]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Patience: 28"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3
+
+[node name="Stealth" type="Label" parent="StatsContainer" unique_id=1069501104]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Stealth 50
+"
+label_settings = ExtResource("2_o2ann")
+horizontal_alignment = 3

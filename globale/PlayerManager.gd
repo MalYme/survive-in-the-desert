@@ -11,3 +11,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+
+func create_player(player_name : String, player_age : String) -> void:
+	player = Player.new()
+	player.set_age(player_age)
+	player.set_name(player_name)
+	player.set_all_stat()
+	

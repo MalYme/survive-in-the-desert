@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dqosl03ad34bt" path="res://scenes/Game/Scripts/var_controller.gd" id="1_0i15y"]
 [ext_resource type="Script" uid="uid://bl54w8i5cwr2l" path="res://scenes/Game/Scripts/life_show.gd" id="2_jm17p"]
 [ext_resource type="Script" uid="uid://b7j4ojbftqmg5" path="res://scenes/Game/Scripts/water_show.gd" id="3_fc1p2"]
+[ext_resource type="Script" uid="uid://ccpn4wcd8gtli" path="res://scenes/Game/Scripts/stats_panel.gd" id="4_bfxw3"]
+[ext_resource type="LabelSettings" uid="uid://cc8wppbklf8e2" path="res://Temp/PlayerOverviewStatsDisplay.tres" id="5_7dfdq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dfdq"]
 bg_color = Color(0.654902, 0.039215688, 0.011764706, 1)
@@ -90,11 +92,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.97670263, 0.94553024, 0.3386661, 1)
+metadata/_edit_lock_ = true
 
 [node name="VarController" type="Node" parent="." unique_id=676227910]
 script = ExtResource("1_0i15y")
-player_life = 45
-player_water = 10
 
 [node name="LifeShow" type="Control" parent="." unique_id=324019455]
 layout_mode = 1
@@ -194,3 +195,115 @@ grow_vertical = 2
 text = "WATER"
 label_settings = SubResource("LabelSettings_fc1p2")
 metadata/_edit_use_anchors_ = true
+
+[node name="ShowStatsButton" type="Button" parent="." unique_id=552578789]
+layout_mode = 0
+anchor_left = 0.8515625
+anchor_top = 0.052469134
+anchor_right = 0.9444444
+anchor_bottom = 0.10030864
+text = "SHOW STATS"
+metadata/_edit_use_anchors_ = true
+
+[node name="StatsPanel" type="Control" parent="." unique_id=652265392]
+visible = false
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_bfxw3")
+
+[node name="ColorRect" type="ColorRect" parent="StatsPanel" unique_id=737880368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3380664, 0.3380664, 0.33806637, 1)
+
+[node name="StatsContainer" type="VBoxContainer" parent="StatsPanel" unique_id=72633033]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.2
+anchor_right = 0.9
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Name" type="Label" parent="StatsPanel/StatsContainer" unique_id=750814203]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Name: MalYme"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Age" type="Label" parent="StatsPanel/StatsContainer" unique_id=1361296121]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Age: Teen"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Height" type="Label" parent="StatsPanel/StatsContainer" unique_id=620613074]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Height: 1.76m"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Strenght" type="Label" parent="StatsPanel/StatsContainer" unique_id=404924425]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Strenght: 48"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Intelligence" type="Label" parent="StatsPanel/StatsContainer" unique_id=69647259]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Entelligence: 89"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Agility" type="Label" parent="StatsPanel/StatsContainer" unique_id=1441114952]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Agility: 75"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Endurance" type="Label" parent="StatsPanel/StatsContainer" unique_id=1615449882]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Endurance: 66"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Creativity" type="Label" parent="StatsPanel/StatsContainer" unique_id=1259843875]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Creativity: 100"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Patience" type="Label" parent="StatsPanel/StatsContainer" unique_id=981729717]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Patience: 28"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[node name="Stealth" type="Label" parent="StatsPanel/StatsContainer" unique_id=1760944030]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Stealth 50"
+label_settings = ExtResource("5_7dfdq")
+horizontal_alignment = 3
+
+[connection signal="pressed" from="ShowStatsButton" to="StatsPanel" method="_on_show_stats_button_pressed"]

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Event" format=3 uid="uid://dfoptc2ego0pa"]
+
+[ext_resource type="Script" uid="uid://dx13hqy08xn7e" path="res://event/Scripts/event.gd" id="1_rhffa"]
+
+[resource]
+script = ExtResource("1_rhffa")
+event_name = "visitor"
+event_description = "A visitor come to you, depending of your life, they will act different
+If life > 90 , they will leave, leaving a reward behind
+if Life > 50 : ?
+If Life < 20 : Attak"
+metadata/_custom_type_script = "uid://dx13hqy08xn7e"

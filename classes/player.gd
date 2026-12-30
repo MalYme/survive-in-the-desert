@@ -52,6 +52,10 @@ func get_age() -> String :
 
 func get_height() -> float :
 	return _height
+func set_height(value : float) -> void : ## @experimental: Only for Debug with VarController
+	_height = value
+	stats_changed.emit()
+
 
 func get_strenght() -> int :
 	return _strenght

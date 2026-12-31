@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://bb7uya07m27lu"]
 
 [ext_resource type="Script" uid="uid://8e3kjumlc2yf" path="res://classes/Item.gd" id="1_h1ici"]
+[ext_resource type="Texture2D" uid="uid://uy0q3rg3iwq6" path="res://Temp/icon.jpg" id="1_o40h6"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_h1ici")
 id = &"conserve"
 name = "Conserve"
+icon = ExtResource("1_o40h6")
 description = "une boite de concert "
 weight = 5
 size = 1

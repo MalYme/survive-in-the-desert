@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bk5l3jhifsycg"]
+
+[ext_resource type="Script" uid="uid://b6fwahg1i4fqd" path="res://scenes/SingleItemDispaly/Scripts/single_item_dispaly.gd" id="1_dgbcw"]
+[ext_resource type="Texture2D" uid="uid://btwgoew0vsucj" path="res://icon.svg" id="1_flqab"]
+[ext_resource type="Texture2D" uid="uid://b7h3cc4656yjp" path="res://assets/gui/ItemSingleDispaly/Item_Single_Display.png" id="2_klgp0"]
+
+[node name="SingleItemDispaly" type="Control" unique_id=1659789234]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dgbcw")
+metadata/_edit_lock_ = true
+
+[node name="BG" type="TextureRect" parent="." unique_id=639426916]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.2
+anchor_right = 0.8
+anchor_bottom = 0.8
+offset_left = -0.40000916
+offset_top = -4.600006
+offset_right = -0.4000244
+offset_bottom = -4.5999756
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_klgp0")
+metadata/_edit_lock_ = true
+
+[node name="ItemIcon" type="TextureRect" parent="BG" unique_id=1858274068]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 150)
+custom_maximum_size = Vector2(150, 150)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07465276
+anchor_top = 0.05246912
+anchor_right = 0.24900001
+anchor_bottom = 0.34800002
+offset_right = -20.50882
+offset_bottom = -14.90242
+texture = ExtResource("1_flqab")
+metadata/_edit_use_anchors_ = true
+
+[node name="Money" type="Label" parent="BG" unique_id=2139003896]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030381944
+anchor_top = 0.77160484
+anchor_right = 0.2448357
+anchor_bottom = 0.854247
+offset_right = -0.23043823
+offset_bottom = -0.1312561
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Water" type="Label" parent="BG" unique_id=341865013]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3342014
+anchor_top = 0.77160484
+anchor_right = 0.5486553
+anchor_bottom = 0.854247
+offset_right = -0.23043823
+offset_bottom = -0.1312561
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Food" type="Label" parent="BG" unique_id=1102426794]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.66984946
+anchor_top = 0.77160484
+anchor_right = 0.88430333
+anchor_bottom = 0.854247
+offset_right = -0.23043823
+offset_bottom = -0.1312561
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

@@ -4,6 +4,7 @@ class_name Item
 
 @export var id : StringName
 @export var name : String
+@export var icon : Texture2D
 @export_multiline var description : String
 @export var weight : int 
 @export var size : int

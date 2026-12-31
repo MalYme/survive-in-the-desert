@@ -3,6 +3,14 @@
 [ext_resource type="Script" uid="uid://b6fwahg1i4fqd" path="res://scenes/SingleItemDispaly/Scripts/single_item_dispaly.gd" id="1_dgbcw"]
 [ext_resource type="Texture2D" uid="uid://btwgoew0vsucj" path="res://icon.svg" id="1_flqab"]
 [ext_resource type="Texture2D" uid="uid://b7h3cc4656yjp" path="res://assets/gui/ItemSingleDispaly/Item_Single_Display.png" id="2_klgp0"]
+[ext_resource type="Texture2D" uid="uid://cqqwcietgaglr" path="res://assets/gui/ItemSingleDispaly/Name9p.png" id="4_sgw4b"]
+[ext_resource type="Texture2D" uid="uid://cnqguyoxpaher" path="res://assets/gui/ItemSingleDispaly/quit_button.png" id="5_8gagv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cyd6s"]
+font_size = 10
+font_color = Color(0.003921569, 0.02745098, 0.07450981, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
 
 [node name="SingleItemDispaly" type="Control" unique_id=1659789234]
 layout_mode = 3
@@ -89,3 +97,101 @@ text = "15"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="BG" unique_id=265350285]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.352
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.2
+texture = ExtResource("4_sgw4b")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+metadata/_edit_use_anchors_ = true
+
+[node name="Name" type="Label" parent="BG/NinePatchRect" unique_id=901903400]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.1
+anchor_right = 0.95
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+text = "WATER BOTTLE of the void to make everything not good"
+label_settings = SubResource("LabelSettings_cyd6s")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+resize_font_to_fit = true
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="BG" unique_id=1101949205]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.352
+anchor_top = 0.25
+anchor_right = 0.9
+anchor_bottom = 0.7
+texture = ExtResource("4_sgw4b")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+metadata/_edit_use_anchors_ = true
+
+[node name="Description" type="Label" parent="BG/NinePatchRect2" unique_id=1582892146]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.1
+anchor_right = 1.0
+anchor_bottom = 0.9
+offset_right = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_cyd6s")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+uppercase = true
+minimum_font_size = 11
+maximum_font_size = 10
+
+[node name="quit_button" type="TextureButton" parent="BG" unique_id=1337984874]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9129051
+anchor_top = 0.056584354
+anchor_right = 0.985243
+anchor_bottom = 0.18518516
+texture_normal = ExtResource("5_8gagv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Drop" type="Button" parent="BG" unique_id=62814655]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.55
+anchor_top = 0.8899176
+anchor_right = 0.95
+anchor_bottom = 0.9696501
+text = "DROP ITEM"
+metadata/_edit_use_anchors_ = true
+
+[node name="Use" type="Button" parent="BG" unique_id=316549026]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.8899176
+anchor_right = 0.45
+anchor_bottom = 0.9696501
+text = "USE ITEM"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="BG/quit_button" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="BG/Drop" to="." method="_on_drop_pressed"]

@@ -8,6 +8,7 @@ class_name Inventory
 var _is_full : bool = false
 var _inventory_load : int
 
+signal inventory_content_changed
 
 
 func is_empty() -> bool :
@@ -32,6 +33,7 @@ func add_item(item : Item) -> bool :
 	if _can_add_item(item.get_size()) :
 		content.append(item)
 		_calculate_load()
+		inventory_content_changed.emit()
 		return true
 	return false
 	
@@ -39,4 +41,10 @@ func get_load() -> int :
 	_calculate_load()
 	return _inventory_load
 
-	
+func drop_item(item_index : int, player_strenght : int) -> Item :
+	if item_index >= len(content): return 
+	if is_empty() : return 
+	if content[item_index].weight > player_strenght:
+		return 
+	inventory_content_changed.emit()
+	return content.pop_at(item_index)

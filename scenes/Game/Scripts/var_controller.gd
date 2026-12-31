@@ -1,7 +1,7 @@
+
 extends Node
 
-
-
+@export_category("Player Stat")
 
 @export var player_life : int :
 	set(value):
@@ -68,3 +68,5 @@ extends Node
 		elif value > 100 : value = 100
 		PlayerManager.player.set_stealth(value)
 		player_stealth = value	
+
+@export_category("Inventory")

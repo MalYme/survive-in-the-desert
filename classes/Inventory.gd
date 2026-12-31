@@ -48,3 +48,10 @@ func drop_item(item_index : int, player_strenght : int) -> Item :
 		return 
 	inventory_content_changed.emit()
 	return content.pop_at(item_index)
+	
+func del_item(item_index : int) -> void :
+	if is_empty() : return 
+	if item_index >= len(content): return 
+	inventory_content_changed.emit()
+	return content.pop_at(item_index)
+	

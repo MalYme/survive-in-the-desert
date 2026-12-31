@@ -14,6 +14,7 @@ class_name Item
 @export var food_value : int
 @export var hp_value : int
 
+
 func get_id() -> StringName :
 	return id
 func get_item_name() -> String : 
@@ -33,9 +34,10 @@ func get_food_val() -> int :
 func get_hp_val() -> int :
 	return hp_value
 	
-
-
-
+func use(player : Player,item_index : int) -> void :
+	player.add_life(get_hp_val())
+	player.add_water(get_water_val())
+	InventoryManager.inventory.del_item(item_index)
 
 
 

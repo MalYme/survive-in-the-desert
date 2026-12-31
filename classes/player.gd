@@ -158,7 +158,7 @@ func set_water(value : int) -> void :
 func get_water() -> int :
 	return _water
 func add_water(amount : int) -> void :
-	set_water(max(get_water()+amount,100))
+	set_water(min(get_water()+amount,100))
 func reduct_water(amount : int) -> void :
 	set_water(max(get_water()-amount,0))
 	

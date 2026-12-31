@@ -20,3 +20,5 @@ func create_player(player_name : String, player_age : String) -> void:
 	player.set_name(player_name)
 	player.set_all_stat()
 	
+func use_item(item : Item,item_index : int) -> void:
+	item.use(player,item_index)

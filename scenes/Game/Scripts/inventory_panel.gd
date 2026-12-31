@@ -51,6 +51,7 @@ func item_display_open(item : Item, item_index : int) -> void:
 	instance.add_to_group("DisplayItemPanel")
 	instance.close_panel.connect(item_display_close)
 	instance.drop_item.connect(display_item_drop)
+	instance.use_item.connect(PlayerManager.use_item)
 	add_child(instance)	
 
 func item_display_close() -> void:
@@ -60,6 +61,7 @@ func display_item_drop(item_index : int) -> void :
 	if InventoryManager.inventory.drop_item(item_index,PlayerManager.player.get_strenght()) is Item:
 		item_display_close()
 
+
 func refresh_item_list() -> void:
 	await get_tree().process_frame
 	unload_item()
@@ -67,6 +69,5 @@ func refresh_item_list() -> void:
 	print("refreshed")
 
 func _on_button_pressed() -> void:
-	
 	InventoryManager.inventory.add_item(load("res://Temp/test_item.tres"))
 	

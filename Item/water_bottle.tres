@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dcutx8ms4tfek"]
+
+[ext_resource type="Texture2D" uid="uid://uy0q3rg3iwq6" path="res://Temp/icon.jpg" id="1_4cs15"]
+[ext_resource type="Script" uid="uid://8e3kjumlc2yf" path="res://classes/Item.gd" id="1_j48f4"]
+
+[resource]
+script = ExtResource("1_j48f4")
+id = &"water_bottle"
+name = "Bottle of Water"
+icon = ExtResource("1_4cs15")
+description = "In the wordl, this is know as a water bottle
+But... Here... In the Desert, This is : 
+A bottle of WATER"
+weight = 1
+size = 1
+money_value = 15
+water_value = 5
+metadata/_custom_type_script = "uid://8e3kjumlc2yf"

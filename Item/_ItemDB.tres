@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDatabase" format=3 uid="uid://c53r4o7ramhyn"]
+
+[ext_resource type="Script" uid="uid://8e3kjumlc2yf" path="res://classes/Item.gd" id="1_mkjst"]
+[ext_resource type="Script" uid="uid://crdla0urpar20" path="res://classes/ItemDB.gd" id="2_0i76s"]
+[ext_resource type="Resource" uid="uid://tpp1tyemmnsv" path="res://Item/pasta.tres" id="2_p7pw0"]
+[ext_resource type="Resource" uid="uid://dcutx8ms4tfek" path="res://Item/water_bottle.tres" id="3_viuqh"]
+
+[resource]
+script = ExtResource("2_0i76s")
+ItemDB = Array[ExtResource("1_mkjst")]([ExtResource("2_p7pw0"), ExtResource("3_viuqh")])
+metadata/_custom_type_script = "uid://crdla0urpar20"

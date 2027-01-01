@@ -12,7 +12,7 @@ custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ITEM NAME "
-autowrap_mode = 1
+autowrap_mode = 2
 
 [node name="Weight" type="Label" parent="." unique_id=1387952085]
 unique_name_in_owner = true

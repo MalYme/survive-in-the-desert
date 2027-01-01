@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://rrkj7fuk4wvb"]
+
+[ext_resource type="Script" uid="uid://ctjbcg1iu1mng" path="res://scenes/ItemSpawner/Scripts/ItemSpawner.gd" id="1_83sg7"]
+
+[node name="ItemSpawner" type="Control" unique_id=1957233265]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_83sg7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1815199546]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.25
+anchor_bottom = 0.5
+offset_right = 40.0
+offset_bottom = 40.0

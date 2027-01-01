@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://tpp1tyemmnsv"]
+
+[ext_resource type="Script" uid="uid://8e3kjumlc2yf" path="res://classes/Item.gd" id="1_223fi"]
+[ext_resource type="Texture2D" uid="uid://uy0q3rg3iwq6" path="res://Temp/icon.jpg" id="1_c7268"]
+
+[resource]
+script = ExtResource("1_223fi")
+id = &"pasta"
+name = "Pasta"
+icon = ExtResource("1_c7268")
+description = "Just some not so good pasta"
+weight = 2
+size = 2
+money_value = 10
+water_value = 2
+food_value = 10
+metadata/_custom_type_script = "uid://8e3kjumlc2yf"

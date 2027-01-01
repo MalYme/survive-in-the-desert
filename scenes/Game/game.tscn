@@ -101,6 +101,7 @@ metadata/_edit_lock_ = true
 
 [node name="VarController" type="Node" parent="." unique_id=676227910]
 script = ExtResource("1_0i15y")
+player_water = 10
 
 [node name="LifeShow" type="Control" parent="." unique_id=324019455]
 layout_mode = 1

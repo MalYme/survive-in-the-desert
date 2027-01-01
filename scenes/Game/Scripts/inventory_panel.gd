@@ -58,7 +58,7 @@ func refresh_item_list() -> void:
 	print("refreshed")
 
 func _on_button_pressed() -> void:
-	InventoryManager.inventory.add_item(load("res://Temp/test_item.tres"))
+	InventoryManager.inventory.add_item(load("res://Item/water_bottle.tres"))
 	
 func _on_show_inv_button_toggled(toggled_on: bool) -> void:
 	if toggled_on : show_inventory()

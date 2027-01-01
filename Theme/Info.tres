@@ -1,0 +1,24 @@
+[gd_resource type="Theme" format=3 uid="uid://i574gs4he0ss"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv12f"]
+bg_color = Color(0.85278976, 0.3024553, 0, 1)
+border_width_left = 7
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 7
+border_color = Color(0.7058824, 0.95686275, 0, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 5
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[resource]
+Label/colors/font_color = Color(1, 0.54901963, 0.43529412, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/outline_size = 6
+Label/font_sizes/font_size = 14
+Label/styles/normal = SubResource("StyleBoxFlat_fv12f")

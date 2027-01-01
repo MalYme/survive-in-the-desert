@@ -20,8 +20,7 @@ func update_stats() -> void:
 
 
 
-func _on_show_stats_button_pressed() -> void:
-	if visible :
-		hide()
-	else : 
-		show()
+
+func _on_show_stats_button_toggled(toggled_on: bool) -> void:
+	if toggled_on : show()
+	elif not toggled_on : hide()

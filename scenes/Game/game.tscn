@@ -4,9 +4,12 @@
 [ext_resource type="Script" uid="uid://bl54w8i5cwr2l" path="res://scenes/Game/Scripts/life_show.gd" id="2_jm17p"]
 [ext_resource type="Script" uid="uid://b7j4ojbftqmg5" path="res://scenes/Game/Scripts/water_show.gd" id="3_fc1p2"]
 [ext_resource type="Script" uid="uid://ccpn4wcd8gtli" path="res://scenes/Game/Scripts/stats_panel.gd" id="4_bfxw3"]
+[ext_resource type="ButtonGroup" uid="uid://qcn5v4k06dnk" path="res://ButtonGroupe/game_panel.tres" id="4_rwo3j"]
 [ext_resource type="LabelSettings" uid="uid://cc8wppbklf8e2" path="res://Temp/PlayerOverviewStatsDisplay.tres" id="5_7dfdq"]
 [ext_resource type="Script" uid="uid://uq4gbp334ack" path="res://scenes/Game/Scripts/inventory_panel.gd" id="6_54y65"]
+[ext_resource type="Theme" uid="uid://8yc1gatmm2mq" path="res://Theme/QuitButton.tres" id="7_1p5ji"]
 [ext_resource type="Script" uid="uid://4qcqycnp46kc" path="res://scenes/Game/Scripts/item_row_label.gd" id="7_t5wam"]
+[ext_resource type="Theme" uid="uid://i574gs4he0ss" path="res://Theme/Info.tres" id="8_ph5vl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dfdq"]
 bg_color = Color(0.654902, 0.039215688, 0.011764706, 1)
@@ -98,9 +101,6 @@ metadata/_edit_lock_ = true
 
 [node name="VarController" type="Node" parent="." unique_id=676227910]
 script = ExtResource("1_0i15y")
-player_life = 10
-player_water = 10
-player_strenght = 50
 
 [node name="LifeShow" type="Control" parent="." unique_id=324019455]
 layout_mode = 1
@@ -207,6 +207,8 @@ anchor_left = 0.8515625
 anchor_top = 0.052469134
 anchor_right = 0.9444444
 anchor_bottom = 0.10030864
+toggle_mode = true
+button_group = ExtResource("4_rwo3j")
 text = "SHOW STATS"
 metadata/_edit_use_anchors_ = true
 
@@ -311,12 +313,14 @@ text = "Stealth 50"
 label_settings = ExtResource("5_7dfdq")
 horizontal_alignment = 3
 
-[node name="ShowInvButton" type="Button" parent="." unique_id=2077339657]
+[node name="ShowInvButton" type="Button" parent="." unique_id=2077339657 groups=["CloseInvButton"]]
 layout_mode = 0
 anchor_left = 0.859375
 anchor_top = 0.13580246
 anchor_right = 0.9366319
 anchor_bottom = 0.18364197
+toggle_mode = true
+button_group = ExtResource("4_rwo3j")
 text = "SHOW INV"
 metadata/_edit_use_anchors_ = true
 
@@ -330,7 +334,7 @@ offset_right = 1036.7999
 offset_bottom = 583.2
 script = ExtResource("6_54y65")
 
-[node name="ColorRect" type="ColorRect" parent="InvPanel" unique_id=521657288]
+[node name="BG" type="ColorRect" parent="InvPanel" unique_id=521657288]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -339,35 +343,79 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.8865955, 0.52340525, 0.69762313, 1)
 
-[node name="ScrollContainer" type="ScrollContainer" parent="InvPanel" unique_id=913974593]
+[node name="TotalBar" type="HBoxContainer" parent="InvPanel" unique_id=390194930]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.02
+anchor_right = 0.95
+anchor_bottom = 0.07716049
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="InvPanel/TotalBar" unique_id=1449978939]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 10
+
+[node name="TotalLoad" type="Label" parent="InvPanel/TotalBar/MarginContainer" unique_id=713787336]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("8_ph5vl")
+text = "Inventory Size : 12/30"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="InvPanel/TotalBar" unique_id=256910788]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 10
+
+[node name="TotalValue" type="Label" parent="InvPanel/TotalBar/MarginContainer2" unique_id=275273817]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("8_ph5vl")
+text = "Total of Food/Water/Hp : 12/24/48"
+horizontal_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="InvPanel/TotalBar" unique_id=1365955838]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QuitButton" type="Button" parent="InvPanel/TotalBar/MarginContainer3" unique_id=696721209]
+layout_mode = 2
+theme = ExtResource("7_1p5ji")
+text = "CLOSE INVENTORY"
+
+[node name="ItemShowCont" type="ScrollContainer" parent="InvPanel" unique_id=913974593]
 propagate_maximum_size = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05
-anchor_top = 0.05
+anchor_top = 0.13
 anchor_right = 0.95
 anchor_bottom = 0.95
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="InvPanel/ScrollContainer" unique_id=1662041949]
+[node name="VBoxContainer" type="VBoxContainer" parent="InvPanel/ItemShowCont" unique_id=1662041949 groups=["ItemShowZone"]]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ItemRowLabel" type="HFlowContainer" parent="InvPanel/ScrollContainer/VBoxContainer" unique_id=1164082583]
+[node name="ItemRowLabel" type="HFlowContainer" parent="InvPanel/ItemShowCont/VBoxContainer" unique_id=1164082583]
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("7_t5wam")
 child_min_x_size = 103
 
-[node name="Name" type="Label" parent="InvPanel/ScrollContainer/VBoxContainer/ItemRowLabel" unique_id=1639959458]
+[node name="Name" type="Label" parent="InvPanel/ItemShowCont/VBoxContainer/ItemRowLabel" unique_id=1639959458]
 custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "ITEM NAME "
 autowrap_mode = 1
 
-[node name="Weight" type="Label" parent="InvPanel/ScrollContainer/VBoxContainer/ItemRowLabel" unique_id=1387952085]
+[node name="Weight" type="Label" parent="InvPanel/ItemShowCont/VBoxContainer/ItemRowLabel" unique_id=1387952085]
 custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -375,7 +423,7 @@ text = "Weight"
 horizontal_alignment = 1
 autowrap_mode = 1
 
-[node name="Size" type="Label" parent="InvPanel/ScrollContainer/VBoxContainer/ItemRowLabel" unique_id=809060095]
+[node name="Size" type="Label" parent="InvPanel/ItemShowCont/VBoxContainer/ItemRowLabel" unique_id=809060095]
 custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -383,7 +431,7 @@ text = "Size"
 horizontal_alignment = 1
 autowrap_mode = 1
 
-[node name="food" type="Label" parent="InvPanel/ScrollContainer/VBoxContainer/ItemRowLabel" unique_id=566511737]
+[node name="food" type="Label" parent="InvPanel/ItemShowCont/VBoxContainer/ItemRowLabel" unique_id=566511737]
 custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -391,7 +439,7 @@ text = "Food Value"
 horizontal_alignment = 1
 autowrap_mode = 1
 
-[node name="money" type="Label" parent="InvPanel/ScrollContainer/VBoxContainer/ItemRowLabel" unique_id=1759426574]
+[node name="money" type="Label" parent="InvPanel/ItemShowCont/VBoxContainer/ItemRowLabel" unique_id=1759426574]
 custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -399,7 +447,7 @@ text = "Money Value"
 horizontal_alignment = 1
 autowrap_mode = 1
 
-[node name="Water" type="Label" parent="InvPanel/ScrollContainer/VBoxContainer/ItemRowLabel" unique_id=1064976178]
+[node name="Water" type="Label" parent="InvPanel/ItemShowCont/VBoxContainer/ItemRowLabel" unique_id=1064976178]
 custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -407,7 +455,7 @@ text = "Water Value"
 horizontal_alignment = 1
 autowrap_mode = 1
 
-[node name="hp" type="Label" parent="InvPanel/ScrollContainer/VBoxContainer/ItemRowLabel" unique_id=1807774587]
+[node name="hp" type="Label" parent="InvPanel/ItemShowCont/VBoxContainer/ItemRowLabel" unique_id=1807774587]
 custom_minimum_size = Vector2(103, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -422,6 +470,7 @@ offset_bottom = 8.0
 text = "add item
 "
 
-[connection signal="pressed" from="ShowStatsButton" to="StatsPanel" method="_on_show_stats_button_pressed"]
-[connection signal="pressed" from="ShowInvButton" to="InvPanel" method="_on_show_inv_button_pressed"]
+[connection signal="toggled" from="ShowStatsButton" to="StatsPanel" method="_on_show_stats_button_toggled"]
+[connection signal="toggled" from="ShowInvButton" to="InvPanel" method="_on_show_inv_button_toggled"]
+[connection signal="pressed" from="InvPanel/TotalBar/MarginContainer3/QuitButton" to="InvPanel" method="_on_quit_button_pressed"]
 [connection signal="pressed" from="Button" to="InvPanel" method="_on_button_pressed"]

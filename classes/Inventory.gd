@@ -55,3 +55,20 @@ func del_item(item_index : int) -> void :
 	inventory_content_changed.emit()
 	return content.pop_at(item_index)
 	
+func get_food_value() -> int :
+	var total_food : int = 0
+	for item in content :
+		total_food+=item.get_food_val()
+	return total_food
+
+func get_water_value() -> int :
+	var total_water : int = 0
+	for item in content :
+		total_water+=item.get_water_val()
+	return total_water
+
+func get_hp_value() -> int :
+	var total_hp : int = 0
+	for item in content :
+		total_hp+=item.get_hp_val()
+	return total_hp

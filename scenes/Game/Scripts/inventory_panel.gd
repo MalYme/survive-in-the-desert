@@ -9,18 +9,7 @@ func _ready() -> void:
 
 
 
-func _on_show_inv_button_pressed() -> void:
-	if visible :
-		hide()
-		if InventoryManager.inventory.inventory_content_changed.has_connections():
-			InventoryManager.inventory.inventory_content_changed.disconnect(refresh_item_list)
-		unload_item()
-		
-	else : 
-		show()
-		InventoryManager.inventory.inventory_content_changed.connect(refresh_item_list)
-		load_item()
-	
+
 func unload_item() -> void:
 	var node_to_kill : Array[Node] = get_tree().get_nodes_in_group("added")
 	for node in node_to_kill:
@@ -35,7 +24,7 @@ func load_item() -> void :
 		instance.item_index=index
 		instance.add_to_group("added")
 		instance.item_pressed.connect(item_clicked)
-		$ScrollContainer/VBoxContainer.add_child(instance)
+		get_tree().get_first_node_in_group("ItemShowZone").add_child(instance)
 		
 
 func item_clicked(item_index : int) -> void :
@@ -61,13 +50,38 @@ func display_item_drop(item_index : int) -> void :
 	if InventoryManager.inventory.drop_item(item_index,PlayerManager.player.get_strenght()) is Item:
 		item_display_close()
 
-
 func refresh_item_list() -> void:
 	await get_tree().process_frame
 	unload_item()
 	load_item()
+	reload_inventory_stats()
 	print("refreshed")
 
 func _on_button_pressed() -> void:
 	InventoryManager.inventory.add_item(load("res://Temp/test_item.tres"))
+	
+func _on_show_inv_button_toggled(toggled_on: bool) -> void:
+	if toggled_on : show_inventory()
+	elif not toggled_on : hide_inventory()
+	
+func hide_inventory() -> void:
+	hide()
+	if InventoryManager.inventory.inventory_content_changed.has_connections():
+		InventoryManager.inventory.inventory_content_changed.disconnect(refresh_item_list)
+	unload_item()
+
+func show_inventory() -> void: 
+	show()
+	InventoryManager.inventory.inventory_content_changed.connect(refresh_item_list)
+	load_item()
+	
+func _on_quit_button_pressed() -> void:
+	var button : Button= get_tree().get_first_node_in_group("CloseInvButton")
+	button.button_pressed = false
+
+func reload_inventory_stats() -> void :
+	%TotalLoad.text = "Inventory Size : " + str(InventoryManager.inventory.get_load()) + "/30"
+	%TotalValue.text = "Total of Food/Water/Hp : " + str(InventoryManager.inventory.get_food_value()) + "/" + str(InventoryManager.inventory.get_water_value()) + "/" + str(InventoryManager.inventory.get_hp_value())
+	
+	
 	
